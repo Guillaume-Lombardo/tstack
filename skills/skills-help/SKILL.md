@@ -50,6 +50,7 @@ seulement si l'utilisateur les demande.
 | « avance le dépôt jusqu'à <objectif> » | `repo-orchestrator` si installé : un seul orchestrateur par dépôt, délègue les lots, gère le budget |
 | « traite les MR Renovate » | `renovate-daily` si installé |
 | « optimise T3 » / « qu'est-ce qui marche ou pas ? » | `optimise-t3` si installé (coûteux en tokens) |
+| « signale ce bug » / « ouvre une issue » | `report-issue` si installé : doublon, repro minimale, données privées retirées, suivi 30 jours |
 | « favorise codex » | modifie le routage : implémentation déléguée à Codex Sol (`reasoningEffort: high`) |
 
 Ne lister dans la réponse que les combos dont les skills apparaissent dans la
