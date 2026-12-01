@@ -35,6 +35,8 @@ code. Spend rounds accordingly.
   applies. Close and count a round only after Sol and all security passes
   attached to that round have finished. Record the count and last reviewed
   state in the ledger for the next session.
+- **Checkpoint every 5 rounds** (after rounds 5, 10, 15...). Before the next
+  round, run the loop check below. See "Loop checkpoint and split".
 - **Design alert from round 3 onward.** If findings belong to the same family
   as earlier rounds (same heuristic, same function, the same kind of input
   slipping through a different gap), stop. Another round will only find the
@@ -188,6 +190,47 @@ Put it in the report and, if a PR exists, in its description. Under
 `full-send` or `full-stop`: if no blocker remains in the intended case, ship
 with the alert and the limits listed; otherwise ask the user with the
 question tool, using the alert as the question.
+
+## Loop checkpoint and split
+
+After every fifth completed round, before starting the next one, read the
+findings of the last five rounds and answer in the ledger:
+
+- **Families**: group the findings by cause (same heuristic, same function,
+  same kind of input). Note which files and functions each family touches.
+- **Ping-pong**: did a fix reopen an earlier finding, or did two findings ask
+  for opposite behavior?
+- **Trend**: are findings getting narrower (rarer edge cases, converging) or
+  staying as broad (looping)? Did the diff keep growing to answer them?
+
+Converging (findings narrower each round, no ping-pong): note it in the
+ledger and continue.
+
+Looping (same families keep coming back, ping-pong, or the diff grows each
+round): stop the loop and propose a split instead of another round:
+
+```
+Loop checkpoint: round <n>
+Stable part (A): <files/behaviors approved and untouched by open findings>
+Contested part (B): <files/behaviors the open families keep hitting>
+Families: <family: ids per round>
+Split: A ships now in its own PR/MR. B moves to a new PR/MR with a narrower
+scope, its own round counter, and <new approach if the design is at fault>.
+Recommendation: <split / rework B / ship with listed limits>
+```
+
+A must work and pass its checks without B (no dead code, no half feature,
+no test that needs B). If it cannot, the split is not possible: fall back to
+the design alert options.
+
+Under `full-send` or `full-stop`, do the split when A is independent: move B's
+commits to a new branch based on A's, reset A's branch to the stable part,
+review A's final state in one delta round, ship A, then run a fresh
+`sol-loop` on B with its own counter (an explicit `sol-loop N` cap still
+applies to A and B together). Otherwise, or when the split changes what the
+user asked to ship, ask the user with the question tool, using the checkpoint
+as the question. Put the checkpoint in the report and in both PR/MR
+descriptions.
 
 ## 5. Stop and ship
 
