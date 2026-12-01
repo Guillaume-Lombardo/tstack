@@ -15,6 +15,12 @@ machines que la session (ou l'orchestration) a touchés.
 La demande de l'utilisateur (ou full-send/full-stop) vaut permission pour
 supprimer les éléments prouvés. Ne demande rien pour eux ; liste le reste.
 
+**Thread enfant délégué.** Nettoie uniquement les fichiers temporaires et les
+processus que tu as créés, si cela ne demande aucune approbation. Rends ton
+verdict, tes preuves et la liste des ressources laissées, puis termine ton
+tour. Le parent ou un outil de purge se charge des worktrees, branches,
+conteneurs et autres ressources restantes.
+
 ## 1. Inventaire (lecture seule)
 
 ```bash

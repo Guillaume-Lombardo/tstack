@@ -84,6 +84,33 @@ project's `squash_option` decide squashing. If it is `default_off` or
 a pipeline, push to the target branch, or change project settings to get a
 merge through.
 
+### API fallback
+
+If `glab mr create` or `glab mr merge` cannot be used, create the MR with the
+source branch, target branch, title, and prepared description file (`body_file`):
+
+```bash
+glab api 'projects/:id/merge_requests' --method POST \
+  --raw-field "source_branch=$source_branch" \
+  --raw-field "target_branch=$target_branch" \
+  --raw-field "title=$title" \
+  --field "description=@$body_file" \
+  --field remove_source_branch=true
+```
+
+Record the returned `iid`. Apply the readiness checks above to the reviewed
+head before merging, including pipeline success when required. Use that
+reviewed SHA as `head` and add `--field squash=true` when the project's squash
+settings call for it:
+
+```bash
+glab api "projects/:id/merge_requests/$iid/merge" --method PUT \
+  --raw-field "sha=$head"
+```
+
+If project detection fails, replace `:id` with the numeric project ID or
+URL-encoded project path and pass `--hostname "$gitlab_host"` to both calls.
+
 ## Rate limits
 
 GitHub's GraphQL and REST limits are separate. See `babysit-pr`. A

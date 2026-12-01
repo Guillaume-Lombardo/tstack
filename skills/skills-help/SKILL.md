@@ -30,8 +30,10 @@ seulement si l'utilisateur les demande.
 |---|---|---|
 | « full send » | `full-send` | jusqu'à la PR fusionnée, sans surveillance |
 | « full stop » | `full-stop` | idem, s'arrête avec la PR prête à fusionner |
-| « sol loop » | `sol-loop` | revue par GPT Sol, 3 tours max |
+| « sol-loop » ou « sol loop » | `sol-loop` | revue par GPT Sol sans plafond de tours ; tous les 5 tours, bilan des remarques ; si elles tournent en rond, découpage de la PR/MR proposé (exécuté sous `full-send` ou `full-stop`) |
+| « sol-loop N » | `sol-loop` | N tours maximum par PR, MR ou ticket |
 | « council » | `council` | revue par trois modèles de fournisseurs différents |
+| « council jusqu'à N » | `council` | toutes les notes doivent dépasser N (sur 10 par défaut). Arrêt si aucune note ne monte pendant deux tours consécutifs |
 | « réalise le lot suivant » | `next-lot` | prochain lot de la roadmap, en worktree |
 | « on en est où ? » | `status` | point d'avancement, lecture seule |
 | « nettoie tout » | `cleanup` | worktrees, branches, conteneurs, temporaires |
