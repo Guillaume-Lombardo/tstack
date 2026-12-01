@@ -193,8 +193,9 @@ question tool, using the alert as the question.
 
 ## Loop checkpoint and split
 
-After every fifth completed round, before starting the next one, read the
-findings of the last five rounds and answer in the ledger:
+After every fifth completed round, read the findings of the last five rounds
+and answer in the ledger. Do it even when that round used the last allowed
+round of `sol-loop N`.
 
 - **Families**: group the findings by cause (same heuristic, same function,
   same kind of input). Note which files and functions each family touches.
@@ -202,6 +203,9 @@ findings of the last five rounds and answer in the ledger:
   for opposite behavior?
 - **Trend**: are findings getting narrower (rarer edge cases, converging) or
   staying as broad (looping)? Did the diff keep growing to answer them?
+
+The design alert and "Stop and ship" take precedence: if either already
+stops the loop, follow it and add the split below as an option. Otherwise:
 
 Converging (findings narrower each round, no ping-pong): note it in the
 ledger and continue.
@@ -214,8 +218,8 @@ Loop checkpoint: round <n>
 Stable part (A): <files/behaviors approved and untouched by open findings>
 Contested part (B): <files/behaviors the open families keep hitting>
 Families: <family: ids per round>
-Split: A ships now in its own PR/MR. B moves to a new PR/MR with a narrower
-scope, its own round counter, and <new approach if the design is at fault>.
+Split: A ships in its own PR/MR. B keeps a narrower scope, its own round
+counter, and <new approach if the design is at fault>.
 Recommendation: <split / rework B / ship with listed limits>
 ```
 
@@ -223,14 +227,19 @@ A must work and pass its checks without B (no dead code, no half feature,
 no test that needs B). If it cannot, the split is not possible: fall back to
 the design alert options.
 
-Under `full-send` or `full-stop`, do the split when A is independent: move B's
-commits to a new branch based on A's, reset A's branch to the stable part,
-review A's final state in one delta round, ship A, then run a fresh
-`sol-loop` on B with its own counter (an explicit `sol-loop N` cap still
-applies to A and B together). Otherwise, or when the split changes what the
-user asked to ship, ask the user with the question tool, using the checkpoint
-as the question. Put the checkpoint in the report and in both PR/MR
-descriptions.
+A split adds no budget: with `sol-loop N`, every later review of A or B counts
+against the same N. If no round remains, propose the split and stop.
+
+Executing the split: never rewrite a published branch. Build A on a new branch
+from the base (cherry-pick or check out the stable files) and open a new PR/MR
+for it. B stays on the existing branch; once A merges, merge the base into B
+(no force-push). Review A's state in one delta round, then ship it: under
+`full-send`, merge A after its merge gate; under `full-stop`, leave A ready to
+merge. Then run `sol-loop` on B with its own counter. Do the split yourself
+only under `full-send` or `full-stop` and when A is independent. Otherwise, or
+when the split changes what the user asked to ship, ask the user with the
+question tool, using the checkpoint as the question. Put the checkpoint in the
+report and in both PR/MR descriptions.
 
 ## 5. Stop and ship
 
