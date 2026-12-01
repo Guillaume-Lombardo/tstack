@@ -12,7 +12,7 @@ request, use those. Otherwise the council is:
 
 | Seat | T3 provider instance | Model family | `target.options` |
 | --- | --- | --- | --- |
-| Claude Opus | `claudeAgent` | latest `claude-opus-*` | `{"effort":"high"}` |
+| Claude Opus | `claudeAgent` | latest `claude-opus-*` (5.5 or 5.6) | `{"effort":"high"}` |
 | GPT Sol | `codex` | latest `gpt-*-sol` | `{"reasoningEffort":"high"}` |
 | Gemini Neon | `antigravity` | latest `gemini-*-neon` | `{"thought_level":"high"}` |
 
@@ -28,7 +28,8 @@ parallel (`role: "review"`, `mode: "async"`), each with its own
 `clientRequestId`, new for every round. Elsewhere, use the harness's subagent tools.
 
 If a seat's provider instance is disabled or its family is missing, report it
-instead of substituting. Ask the user whether to continue with two seats.
+instead of substituting. Never fill the Opus seat with Sonnet. Ask the user
+whether to continue with two seats.
 
 Give each delegate the request and relevant context. For review or feedback,
 keep their work read-only. Collect their responses and summarize the useful
@@ -37,9 +38,13 @@ findings, disagreements, and recommended next steps.
 For review or feedback, keep delegates read-only. Tell them: do not edit,
 commit, push, comment on PRs/MRs, or start subagents.
 
-For a code review, ask each delegate for a score out of 10.
-Count each full review pass as one round.
-A fresh review after fixes starts a new round.
+For a code review, ask each delegate for a score out of 10, or use the scale
+specified by a threshold request below.
+The parent counts each full review pass as one round per PR or MR and
+carries that count across sessions. Before filing, track the work that will
+become the PR or MR. A fresh review after fixes starts a new round. Include
+`Rounds already done on this PR: N` in every delegate brief (use `MR` for a
+merge request).
 
 If the work ends in a PR or MR, put the results in its description. Put this
 section before the attribution line at the end. Translate the heading to the
@@ -63,9 +68,20 @@ post a comment for this.
 If there is no PR, put the same results in the final reply only.
 
 If you agree with their recommendations, make the changes and request a fresh
-review after. Continue this process until all delegates are satisfied with the
-outcome, for at most 3 rounds. After that, show the open disagreements and let
-the user decide.
+review after. For plain `council`, continue until all delegates are satisfied
+with the outcome, for at most 3 rounds. After that, show the open disagreements
+and let the user decide.
+
+For `council jusqu'à N` or `council until N`, request a score from each delegate
+in every round. Use a scale of 10 unless the request specifies another scale,
+as in `council jusqu'à 85/100`. Stop when every delegate's score in the current
+round is strictly greater than N. A missing score cannot satisfy the threshold.
+
+Continue without a round cap in this mode. Compare each delegate's numeric
+score with their score in the preceding round. If no score rises for two
+consecutive rounds, stop and report the scores and remaining disagreements.
+A missing score does not count as an increase. Any increase resets the
+stagnation count.
 
 Do not let repeated reviews result in scope creep. It is your job to fight to
 keep scope limited.

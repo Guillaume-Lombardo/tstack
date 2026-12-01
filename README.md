@@ -12,14 +12,14 @@ What this fork changes:
 - `file-pr` writes in the repo's language and picks the description format:
   repo template, else the 9-section `pr-description` format for large or risky
   changes, else the short tstack format.
-- `council` seats Claude Opus, GPT Sol, and GLM (OpenCode), with explicit
-  effort. `sol-loop` runs Sol at `high` (its default is `low`).
+- `council` seats Claude Opus, GPT Sol, and Gemini Neon (Antigravity), with
+  explicit effort. `sol-loop` runs Sol at `high` (its default is `low`).
 - `leaving-pr-comments` signs with the name from your instructions and never
   names a model or tool. `mr-wait` spots those comments by a hidden marker.
-- `sol-loop` reviews the delta only after round 1, stops at nits, caps at 3
-  rounds (5 for security-sensitive code), raises a design alert when the
-  same family of findings comes back, and adds a Claude security pass only
-  for sensitive changes.
+- `sol-loop` reviews the delta after round 1 and stops when no blockers or
+  shoulds remain. `sol-loop N` caps the review at N rounds. Recurring findings
+  can trigger a design alert from round 3. Sensitive changes get a Claude
+  security review.
 - `full-send` / `full-stop` / `babysit-pr` never end a turn on "waiting"
   without a wake mechanism, replay CI locally when hosted CI is out of
   budget, replay a cross-lot user journey, and clean up at the end.
@@ -40,8 +40,8 @@ not.
 |---|---|---|
 | `full-send` | "full send" | Takes a change to a merged PR with nobody watching: proves it, reviews it, files it, babysits it, merges it. |
 | `full-stop` | "full stop" | Same as `full-send`, but stops when the PR is ready for you to merge. |
-| `council` | "council" | Gets review from three models from different providers, and loops until they agree. |
-| `sol-loop` | "sol loop" | Reviews a change with GPT Sol in a loop until both agents agree. |
+| `council` | "council", "council until N" | Gets review from three providers. With a threshold, repeats until every score exceeds N or scores stop improving for two rounds. |
+| `sol-loop` | "sol-loop", "sol-loop N" | Reviews a change with GPT Sol. The round limit applies only when N is given. |
 | `file-pr` | "file a PR" | Files a short PR that leads with the problem, not an inventory of changes. |
 | `takeover` | "take over" | Finishes someone else's PR, branch, or agent thread, and keeps their credit. |
 | `babysit-pr` | "babysit" | Watches a PR through CI and review bots, and fixes the real findings. |
