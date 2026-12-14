@@ -1,15 +1,15 @@
 ---
 name: sol-loop
-description: Use when the user says "sol loop" or "sol-loop", or when another skill (full-send, full-stop, next-lot) asks for a Sol review loop.
+description: Use when the user says "sol loop" or "sol-loop", or when another skill (full-send, full-stop, next-lot) asks for a sol-loop review.
 ---
 
 # sol-loop
 
 This is a workflow for making your code changes more correct before (or
-sometimes after) filing a pull request. tl;dr - use OpenAI's GPT Sol to review
-your code in a loop.
+sometimes after) filing a pull request. tl;dr - use OpenAI's GPT Astra to review
+your code in a loop. The skill keeps its `sol-loop` name; the reviewer is Astra.
 
-Make the most minimal possible changes to appease the Sol reviewers. Be careful
+Make the most minimal possible changes to appease the Astra reviewers. Be careful
 of scope creep and don't be scared to push back.
 
 ## Budget
@@ -21,7 +21,7 @@ code. Spend rounds accordingly.
 - **Round 1 is full**: the whole change, base to working tree.
 - **Round 2 and later see the delta only**: the diff since the state the
   previous round reviewed, plus the open finding ids. Never resend the full
-  change as something to re-review, and never ask Sol to re-read the repo.
+  change as something to re-review, and never ask Astra to re-read the repo.
 - **Stop as soon as a round has no real blocker or should.** Nits and
   suggestions do not earn another round. Declined nits and comment, doc, or
   format-only fixes need no new round.
@@ -29,10 +29,10 @@ code. Spend rounds accordingly.
   **`sol-loop N`** allows at most N rounds in total on the same PR, MR, or
   ticket.
 - The parent tracks completed rounds per PR, MR, or ticket across sessions.
-  Before starting a Sol round, stop if the completed count has reached the
+  Before starting an Astra round, stop if the completed count has reached the
   requested maximum. Every review brief includes `Rounds already done on this PR: N`
   (use `MR` or `ticket` as appropriate). Append ` of max M` when a maximum
-  applies. Close and count a round only after Sol and all security passes
+  applies. Close and count a round only after Astra and all security passes
   attached to that round have finished. Record the count and last reviewed
   state in the ledger for the next session.
 - **Checkpoint every 5 rounds** (after rounds 5, 10, 15...). Before the next
@@ -44,7 +44,7 @@ code. Spend rounds accordingly.
 - **Keep rounds short.** Each brief names the exact diff and files. The
   reviewer reads the diff and the code it directly calls or is called by,
   nothing more.
-- One Sol reviewer per round. Sol must not start subagents or reviewers.
+- One Astra reviewer per round. Astra must not start subagents or reviewers.
 - Keep a ledger: id, severity, family (a 2-4 word label for the kind of
   problem), round, outcome, usage if returned. Never guess usage.
 
@@ -76,11 +76,11 @@ Before each round, record the reviewed state: commit the work in progress on
 the task branch (or save `git diff <base>` to a file under `.agent-tmp/` if
 you must not commit yet). The next round's delta is computed from it.
 
-## 2. Start Sol
+## 2. Start Astra
 
-In T3, call `orchestrator_capabilities`. Pick the latest Sol (`gpt-*-sol` on
+In T3, call `orchestrator_capabilities`. Pick the latest Astra (`gpt-*-astra`, 6.3 or newer, on
 the `codex` instance) unless the user named a version. Do not hardcode an ID.
-Always pass the effort explicitly, every round: Sol's default in T3 is `low`.
+Always pass the effort explicitly, every round: Astra's default in T3 is not `high`.
 Use `target.options: {"reasoningEffort":"high"}`, or `"xhigh"` for a sensitive
 change. Record provider, model, and effort only if exposed. Use
 `delegate_task` every round (`role: "review"`, `mode: "async"`). Save
@@ -89,13 +89,13 @@ the next target. Do not use `t3_thread_send`, `create_threads`, or
 `t3_thread_launch` for review.
 
 If T3 tools are not listed, try one direct capability call. Outside T3, use
-a native Sol subagent and keep its ID. In Claude Code, use a custom subagent
-only if it is set up to run Sol. If no route runs Sol, report the blocker. Do
+a native Astra subagent and keep its ID. In Claude Code, use a custom subagent
+only if it is set up to run Astra. If no route runs Astra, report the blocker. Do
 not substitute a model.
 
 Do not edit scoped files while review runs. Wait for the completion notice.
 Do not end your turn while the review is pending unless an async completion
-notice will wake you. Do not start a second Sol reviewer. Timeout, error, or
+notice will wake you. Do not start a second Astra reviewer. Timeout, error, or
 no reply is not approval. On failure, cancel, verify stop, and check the round
 budget before restarting with the ledger.
 
@@ -122,7 +122,7 @@ S1 [blocker|should|nit] <file>:<line> <claim>. Fix: <suggestion> (stable ids)
 
 ### Security review (sensitive changes only)
 
-For a sensitive change, run one Claude security review in parallel with Sol
+For a sensitive change, run one Claude security review in parallel with Astra
 in round 1. When the current round would otherwise be the last (including
 when it uses the final allowed round), keep it open for a final security pass
 on the same full change. Evaluate that pass before closing the round.
@@ -161,7 +161,7 @@ Start one only if all of these hold:
 Use a fresh `delegate_task` in T3, or follow up the saved native ID. Send a
 short brief with the round count, intent and out-of-scope in one line, the
 ledger (`fixed:` / `disagree:` / `declined:` + evidence), and the delta only:
-`git diff <last-reviewed-state>` (or the saved patch file). Tell Sol: review
+`git diff <last-reviewed-state>` (or the saved patch file). Tell Astra: review
 the delta and the open ids only, read nothing else unless the delta calls it.
 Mark each old id `resolved` or `still open: <reason>`. Same severity scale,
 same reply format.
@@ -256,13 +256,13 @@ Do not push during the loop. Push after agreement only if the user asked
 to push, ship, or update the PR. If you push to a PR or MR, add above the
 attribution line, in the description's language:
 
-`Reviewed with sol-loop: <N> rounds with <model>. Sol verdict: approved`.
+`Reviewed with sol-loop: <N> rounds with <model>. Astra verdict: approved`.
 
 Add `on <effort>` only if verified. Add `Security review: <N> passes` when
 the Claude security review ran. If the user's instructions forbid mentioning
 models or tools in PRs, write `Reviewed: <N> rounds, approved` instead, with no
 model, provider or skill name.
 
-Report: rounds, model, what Sol changed, diff size before/after, fixed and
+Report: rounds, model, what Astra changed, diff size before/after, fixed and
 declined findings with reasons, design alert if any, usage if exposed (else
 say not), pushed or not.
