@@ -13,7 +13,7 @@ request, use those. Otherwise the council is:
 | Seat | T3 provider instance | Model family | `target.options` |
 | --- | --- | --- | --- |
 | Claude Opus | `claudeAgent` | latest `claude-opus-*` (5.5 or 5.6) | `{"effort":"high"}` |
-| GPT Sol | `codex` | latest `gpt-*-sol` | `{"reasoningEffort":"high"}` |
+| GPT Astra | `codex` | latest `gpt-*-astra` (6.3 or newer) | `{"reasoningEffort":"high"}` |
 | Gemini Neon | `antigravity` | latest `gemini-*-neon` | `{"thought_level":"high"}` |
 
 In T3 Code, call `orchestrator_capabilities` and resolve each family to the
@@ -22,7 +22,7 @@ same response the newest model of the `antigravity` instance whose ID ends with
 `-neon`; if none is listed, report the seat as missing instead of
 using another Gemini model. Gemini Neon reads images: for a visual review, put
 the absolute paths of the screenshots or mockups in its `task`. Pass the options
-explicitly: Sol's default reasoning effort is `low`, and Gemini Neon's default
+explicitly: Astra's default reasoning effort is not `high`, and Gemini Neon's default
 `thought_level` differs between machines. Start one `delegate_task` per seat in
 parallel (`role: "review"`, `mode: "async"`), each with its own
 `clientRequestId`, new for every round. Elsewhere, use the harness's subagent tools.
@@ -58,7 +58,7 @@ Rounds: 2
 | Delegate | Round 1 | Round 2 |
 | --- | --- | --- |
 | Claude Opus | 7/10 | 9/10 |
-| GPT Sol | 8/10 | 10/10 |
+| GPT Astra | 8/10 | 10/10 |
 | Gemini Neon | 7/10 | 9/10 |
 ```
 
