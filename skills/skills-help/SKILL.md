@@ -30,7 +30,7 @@ seulement si l'utilisateur les demande.
 |---|---|---|
 | « full send » | `full-send` | jusqu'à la PR fusionnée, sans surveillance |
 | « full stop » | `full-stop` | idem, s'arrête avec la PR prête à fusionner |
-| « sol-loop » ou « sol loop » | `sol-loop` | revue par GPT Sol sans plafond de tours ; tous les 5 tours, bilan des remarques ; si elles tournent en rond, découpage de la PR/MR proposé (exécuté sous `full-send` ou `full-stop`) |
+| « sol-loop » ou « sol loop » | `sol-loop` | revue par GPT Astra sans plafond de tours ; tous les 5 tours, bilan des remarques ; si elles tournent en rond, découpage de la PR/MR proposé (exécuté sous `full-send` ou `full-stop`) |
 | « sol-loop N » | `sol-loop` | N tours maximum par PR, MR ou ticket |
 | « council » | `council` | revue par trois modèles de fournisseurs différents |
 | « council jusqu'à N » | `council` | toutes les notes doivent dépasser N (sur 10 par défaut). Arrêt si aucune note ne monte pendant deux tours consécutifs |
@@ -53,7 +53,7 @@ seulement si l'utilisateur les demande.
 | « traite les MR Renovate » | `renovate-daily` si installé |
 | « optimise T3 » / « qu'est-ce qui marche ou pas ? » | `optimise-t3` si installé (coûteux en tokens) |
 | « signale ce bug » / « ouvre une issue » | `report-issue` si installé : doublon, repro minimale, données privées retirées, suivi 30 jours |
-| « favorise codex » | modifie le routage : implémentation déléguée à Codex Sol (`reasoningEffort: high`) |
+| « favorise codex » | modifie le routage : implémentation déléguée à Codex Astra (`reasoningEffort: high`) |
 
 Ne lister dans la réponse que les combos dont les skills apparaissent dans la
 liste dynamique.

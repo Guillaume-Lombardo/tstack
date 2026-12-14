@@ -72,10 +72,10 @@ Qui implémente :
 
 - Si les instructions de l'utilisateur (AGENTS.md) disent de favoriser Codex,
   ou si l'utilisateur l'a dit (« favorise codex ») : délègue
-  l'implémentation à Codex Sol, `delegate_task` avec `role:
+  l'implémentation à Codex Astra, `delegate_task` avec `role:
   "implementation"`, `mode: "async"`, `isolation: "worktree"`,
   `target.options: {"reasoningEffort":"high"}` (toujours explicite : le
-  défaut de Sol est `low`). Le brief contient le cadrage complet, les
+  défaut d'Astra est `medium`). Le brief contient le cadrage complet, les
   commandes de test, les règles machine des instructions, et : « Ne termine
   pas ton tour avant d'avoir livré un commit testé sur la branche, ou d'être
   bloqué avec un diagnostic. »

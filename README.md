@@ -12,8 +12,8 @@ What this fork changes:
 - `file-pr` writes in the repo's language and picks the description format:
   repo template, else the 9-section `pr-description` format for large or risky
   changes, else the short tstack format.
-- `council` seats Claude Opus, GPT Sol, and Gemini Neon (Antigravity), with
-  explicit effort. `sol-loop` runs Sol at `high` (its default is `low`).
+- `council` seats Claude Opus, GPT Astra, and Gemini Neon (Antigravity), with
+  explicit effort. `sol-loop` runs GPT Astra at `high` (its default is `medium`).
 - `leaving-pr-comments` signs with the name from your instructions and never
   names a model or tool. `mr-wait` spots those comments by a hidden marker.
 - `sol-loop` reviews the delta after round 1 and stops when no blockers or
@@ -41,7 +41,7 @@ not.
 | `full-send` | "full send" | Takes a change to a merged PR with nobody watching: proves it, reviews it, files it, babysits it, merges it. |
 | `full-stop` | "full stop" | Same as `full-send`, but stops when the PR is ready for you to merge. |
 | `council` | "council", "council until N" | Gets review from three providers. With a threshold, repeats until every score exceeds N or scores stop improving for two rounds. |
-| `sol-loop` | "sol-loop", "sol-loop N" | Reviews a change with GPT Sol. The round limit applies only when N is given. |
+| `sol-loop` | "sol-loop", "sol-loop N" | Reviews a change with GPT Astra. The round limit applies only when N is given. |
 | `file-pr` | "file a PR" | Files a short PR that leads with the problem, not an inventory of changes. |
 | `takeover` | "take over" | Finishes someone else's PR, branch, or agent thread, and keeps their credit. |
 | `babysit-pr` | "babysit" | Watches a PR through CI and review bots, and fixes the real findings. |
