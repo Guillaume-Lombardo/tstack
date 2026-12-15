@@ -42,6 +42,8 @@ not.
 | `full-stop` | "full stop" | Same as `full-send`, but stops when the PR is ready for you to merge. |
 | `council` | "council", "council until N" | Gets review from three providers. With a threshold, repeats until every score exceeds N or scores stop improving for two rounds. |
 | `sol-loop` | "sol-loop", "sol-loop N" | Reviews a change with GPT Astra. The round limit applies only when N is given. |
+| `neon-loop` | "neon-loop", "neon-loop N" | `sol-loop` with Gemini Neon (Antigravity) as the reviewer. |
+| `opus-loop` | "opus-loop", "opus-loop N" | `sol-loop` with Claude Opus as the reviewer. |
 | `file-pr` | "file a PR" | Files a short PR that leads with the problem, not an inventory of changes. |
 | `takeover` | "take over" | Finishes someone else's PR, branch, or agent thread, and keeps their credit. |
 | `babysit-pr` | "babysit" | Watches a PR through CI and review bots, and fixes the real findings. |
@@ -57,6 +59,7 @@ Some skills call others. Install the ones they need too:
 
 - `full-send` uses `sol-loop`, `file-pr`, `babysit-pr`, and `cleanup`.
 - `next-lot` uses `sol-loop`, `full-stop` or `full-send`, and `takeover`.
+- `neon-loop` and `opus-loop` use `sol-loop`.
 - `full-stop` uses `full-send`.
 - `takeover` uses `modernize`, `file-pr`, `babysit-pr`, and `leaving-pr-comments`.
 - `file-pr`, `babysit-pr`, and `modernize` use `leaving-pr-comments`.

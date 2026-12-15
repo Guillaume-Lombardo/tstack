@@ -32,6 +32,8 @@ seulement si l'utilisateur les demande.
 | « full stop » | `full-stop` | idem, s'arrête avec la PR prête à fusionner |
 | « sol-loop » ou « sol loop » | `sol-loop` | revue par GPT Astra sans plafond de tours ; tous les 5 tours, bilan des remarques ; si elles tournent en rond, découpage de la PR/MR proposé (exécuté sous `full-send` ou `full-stop`) |
 | « sol-loop N » | `sol-loop` | N tours maximum par PR, MR ou ticket |
+| « neon-loop [N] » | `neon-loop` | comme `sol-loop`, relecteur Gemini Neon (Antigravity) |
+| « opus-loop [N] » | `opus-loop` | comme `sol-loop`, relecteur Claude Opus |
 | « council » | `council` | revue par trois modèles de fournisseurs différents |
 | « council jusqu'à N » | `council` | toutes les notes doivent dépasser N (sur 10 par défaut). Arrêt si aucune note ne monte pendant deux tours consécutifs |
 | « réalise le lot suivant » | `next-lot` | prochain lot de la roadmap, en worktree |

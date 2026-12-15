@@ -97,7 +97,8 @@ découvertes. La fusion de la PR marque donc le lot comme fait.
 
 ## 6. Enchaîner
 
-1. `sol-loop` sur le diff du lot (avec le cadrage comme intention).
+1. `sol-loop` sur le diff du lot (avec le cadrage comme intention), ou
+   `neon-loop` / `opus-loop` si l'utilisateur l'a demandé.
 2. `full-stop` (défaut) ou `full-send` (si demandé) : preuve, PR, suivi CI,
    parcours croisé, nettoyage.
 
