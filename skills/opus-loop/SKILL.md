@@ -10,7 +10,9 @@ Astra. Load the `sol-loop` skill (Skill tool in Claude Code, otherwise read
 `~/.claude/skills/sol-loop/SKILL.md` or `~/.codex/skills/sol-loop/SKILL.md`)
 and follow it entirely: budget, scope, briefs, ledger, security review, design
 alert, loop checkpoint, stop and ship. Only the differences below apply.
-Wherever `sol-loop` says Astra, read Opus.
+Wherever `sol-loop` says Astra, read Opus;
+where it says to run `sol-loop` (for example on part B after a split), run
+`opus-loop`.
 
 ## Reviewer
 
@@ -24,7 +26,7 @@ Wherever `sol-loop` says Astra, read Opus.
 - `delegate_task` every round, `role: "review"`, `mode: "async"`, a new
   `clientRequestId` per round. Outside T3, in Claude Code: a native Opus
   subagent (Agent tool, `model: "opus"`, explicit `effort`), keeping its ID
-  for the next rounds. In Codex outside T3: report the blocker.
+  for the next rounds. In any other harness outside T3: report the blocker.
 - The reviewer is a fresh child with no history: never review your own change
   in your own context, even if you are Opus yourself.
 
@@ -40,7 +42,8 @@ the round; do not merge the two briefs.
   the same PR, MR, or ticket. Count Opus rounds separately from `sol-loop` and
   `neon-loop` rounds, and record the reviewer in the ledger.
 - Opus review rounds come from the shared Claude quota: check `agents-usage`
-  before a long loop and follow its `level`, as for any subagent.
+  before a long loop. If Claude is `red`, stop and report the quota blocker
+  with its reset time; never downgrade the reviewer to Sonnet or Haiku.
 - PR/MR line after agreement:
   `Reviewed with opus-loop: <N> rounds with <model>. Opus verdict: approved`.
   The rule for instructions that forbid naming models still applies.

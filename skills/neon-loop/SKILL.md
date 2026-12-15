@@ -10,7 +10,9 @@ instead of GPT Astra. Load the `sol-loop` skill (Skill tool in Claude Code,
 otherwise read `~/.claude/skills/sol-loop/SKILL.md` or
 `~/.codex/skills/sol-loop/SKILL.md`) and follow it entirely: budget, scope,
 briefs, ledger, security review, design alert, loop checkpoint, stop and ship.
-Only the differences below apply. Wherever `sol-loop` says Astra, read Neon.
+Only the differences below apply. Wherever `sol-loop` says Astra, read Neon;
+where it says to run `sol-loop` (for example on part B after a split), run
+`neon-loop`.
 
 ## Reviewer
 
@@ -24,8 +26,9 @@ Only the differences below apply. Wherever `sol-loop` says Astra, read Neon.
 - `delegate_task` every round, `role: "review"`, `mode: "async"`, a new
   `clientRequestId` per round. There is no native Neon subagent: outside T3,
   report the blocker.
-- Neon reads images. For a visual change (UI, charts, screenshots), attach the
-  relevant before/after screenshots to the round 1 brief.
+- Neon reads images. For a visual change (UI, charts, screenshots), save the
+  before/after screenshots under `.agent-tmp/` and put their absolute paths in
+  the round 1 brief, asking Neon to open them (`delegate_task` takes text only).
 
 ## Budget and naming
 
