@@ -12,7 +12,7 @@ request, use those. Otherwise the council is:
 
 | Seat | T3 provider instance | Model family | `target.options` |
 | --- | --- | --- | --- |
-| Claude Opus | `claudeAgent` | latest `claude-opus-*` (5.5 or 5.6) | `{"effort":"high"}` |
+| Claude Opus | `claudeAgent` | latest `claude-opus-*` (5.6 or newer) | `{"effort":"high"}` |
 | GPT Astra | `codex` | latest `gpt-*-astra` (6.3 or newer) | `{"reasoningEffort":"high"}` |
 | Gemini Neon | `antigravity` | latest `gemini-*-neon` | `{"thought_level":"high"}` |
 
@@ -27,7 +27,7 @@ explicitly: Astra's default reasoning effort is not `high`, and Gemini Neon's de
 parallel (`role: "review"`, `mode: "async"`), each with its own
 `clientRequestId`, new for every round. Elsewhere, use the harness's subagent tools.
 
-If a seat's provider instance is disabled or its family is missing, report it
+If a provider is disabled or no model meets the seat’s requirements, report it
 instead of substituting. Never fill the Opus seat with Sonnet. Ask the user
 whether to continue with two seats.
 
