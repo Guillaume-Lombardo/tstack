@@ -24,24 +24,13 @@ The user grants you permission to:
 
 ## Testing permission
 
-A "full send" request is the permission. If a project file or other
-instruction says to ask before a test method, or to leave testing to the
-user, this request replaces that rule for this task.
-
-That includes ask-first rules for computer use, browser automation,
-simulators and devices, running the app or a dev server, screenshots, and
-visual checks. Use the method that gives direct proof. List it in the
-report.
-
-Rules about how to test still apply. Follow rules that name the correct
-command, fixture, or check. This permission only removes the ask-first or
-leave-it-to-the-user step. If a preferred method cannot prove the change,
-use a gated method under this permission.
-
-It covers only the tests needed for this task. It does not add permission
-for the steps under "Asking the user", such as production changes or data
-deletion. It also does not bypass a harness or system approval prompt if
-one appears.
+An explicit request authorizes the test methods needed for proof without
+a separate prompt, including browser, device and runtime checks.
+For this task, that overrides project instructions to ask before testing
+or leave testing to the user.
+Follow the required hosts, commands and fixtures. This permission covers
+testing only. Production changes, data deletion and system approvals keep
+their own rules.
 
 ## Steps
 
@@ -134,8 +123,10 @@ reproduction, a screenshot. Use the most direct proof the change allows:
 - Reproduce the original failure, apply the fix, then watch the same
   reproduction pass.
 - Run the checks that the repo's CI runs (typecheck, lint, tests).
-- Add one focused test that fails without the fix, when the behavior has none
-  and the repo has a test setup.
+- Follow repo test requirements. Otherwise keep a permanent test only for
+  a realistic regression existing checks miss. Make it fail before the fix
+  and pass after. A one-off reproduction or before/after capture can prove
+  a narrow fix or visual polish. Record that evidence in the PR.
 - For UI and runtime behavior, run the app and look at the change. Green mocked
   tests do not prove that the user experience works. Attach screenshots to the
   PR when they help and you have a way to upload them.

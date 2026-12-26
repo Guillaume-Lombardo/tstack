@@ -156,7 +156,8 @@ Screenshots and videos help as well, when you have a way to upload them. On
 GitLab, `glab mr update <iid> --attach <file>` uploads them.
 
 Keep the PR at the size the user's goal needs. Review loops tend to grow a
-PR one cheap-looking fix at a time. Fix real bugs in the intended case.
+PR one cheap-looking fix at a time. Prove each fix in the intended case. Keep new tests for realistic
+regressions missed by existing checks or when required by the repo.
 Decline the rest with a written reason, and list them as follow-ups:
 unneeded tests, guards for edge cases that do not matter, extra integration
 or compatibility, and small performance costs. Prefer the fix that deletes or

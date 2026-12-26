@@ -51,6 +51,7 @@ not.
 | `leaving-pr-comments` | (automatic) | Formats comments that an agent posts on your behalf. |
 | `pr-forge` | (automatic) | GitHub/GitLab command map and GitLab merge rules. |
 | `next-lot` | "réalise le lot suivant" | Takes the next roadmap item, scopes it, builds it in a worktree, then `sol-loop` and `full-stop` (or `full-send`). |
+| `catch-up` | "catch-up", "reprends le fil" | Read-only thread diagnosis. Reply "ok" to confirm only the proposed closures and thread settlement. |
 | `status` | "on en est où ?" | Read-only project status: roadmap, open PRs and CI, active T3 threads, releases, next action. |
 | `cleanup` | "nettoie tout" | Removes merged worktrees and branches, test containers, temp files, and stray processes. Keeps anything unpushed. |
 | `skills-help` | "quels skills ?" | Lists installed skills and common combos. |

@@ -5,6 +5,10 @@ description: Trigger this if the user says 'council'.
 
 # Council
 
+Before a code review, check outstanding feedback and run relevant checks.
+When edits are authorized, fix known in-scope issues first and rerun affected
+checks. For a read-only audit, pass known issues along without editing.
+
 Bring in three delegates to help with the user's request, usually for review
 or feedback. Use one strong model from each of three different providers, at
 high reasoning effort. If the user names other council members for this
@@ -31,12 +35,15 @@ If a provider is disabled or no model meets the seat’s requirements, report it
 instead of substituting. Never fill the Opus seat with Sonnet. Ask the user
 whether to continue with two seats.
 
-Give each delegate the request and relevant context. For review or feedback,
-keep their work read-only. Collect their responses and summarize the useful
-findings, disagreements, and recommended next steps.
+Give each delegate the request, context and proof. Require read-only work
+without edits, commits, pushes, comments or subagents. Ask reviewers to flag
+redundant tests. Unless the repo requires a test, accept direct proof for
+narrow fixes and UI polish. Ask for a permanent test only when they identify
+a realistic regression existing checks miss.
 
-For review or feedback, keep delegates read-only. Tell them: do not edit,
-commit, push, comment on PRs/MRs, or start subagents.
+Verify findings against the code as each result arrives. Keep the reviewed
+snapshot unchanged until all delegates finish the round. Summarize findings,
+disagreements and next steps before applying authorized fixes.
 
 For a code review, ask each delegate for a score out of 10, or use the scale
 specified by a threshold request below.
@@ -46,7 +53,7 @@ become the PR or MR. A fresh review after fixes starts a new round. Include
 `Rounds already done on this PR: N` in every delegate brief (use `MR` for a
 merge request).
 
-If the work ends in a PR or MR, put the results in its description. Put this
+For read-only requests, report only in the thread. Otherwise, if the work ends in a PR or MR, put the results in its description. Put this
 section before the attribution line at the end. Translate the heading to the
 description's language (`## Revue du conseil`, `Tours : 2`):
 
@@ -63,12 +70,13 @@ Rounds: 2
 ```
 
 If a delegate gives no score, write `no score`. Do not invent one.
-If the PR is open, edit the description (`pr-forge` has the command). Do not
+If edits are authorized and the PR is open, edit the description (`pr-forge` has the command). Do not
 post a comment for this.
 If there is no PR, put the same results in the final reply only.
 
-If you agree with their recommendations, make the changes and request a fresh
-review after. For plain `council`, continue until all delegates are satisfied
+For a read-only request, stop after reporting. Otherwise fix confirmed issues
+and request a fresh review after changes.
+For plain `council`, continue until all delegates are satisfied
 with the outcome, for at most 3 rounds. After that, show the open disagreements
 and let the user decide.
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Catch-up"
+  short_description: "Reprendre un fil et vérifier ce qui reste à faire"
+  default_prompt: "Utilise $catch-up pour faire le point sur ce fil en lecture seule."
