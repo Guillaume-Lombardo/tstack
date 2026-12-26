@@ -111,7 +111,7 @@ Round 1 brief (T3 children get no history):
 
 ```
 Review only. Do not edit, commit, push, comment on PRs/MRs, or start subagents.
-Repo: <abs path> Base: <sha> Intent: <intent> Out of scope: <scope> Checks: <results>
+Repo: <abs path> Base: <sha> Intent: <intent> Out of scope: <scope> Checks and proof: <results>
 Rounds already done on this PR: <count>
 See: git diff <base> [-- <paths>]; git status --short (read untracked).
 Read the diff and the code it directly calls or is called by. Do not scan the

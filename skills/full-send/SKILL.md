@@ -26,6 +26,8 @@ The user grants you permission to:
 
 An explicit request authorizes the test methods needed for proof without
 a separate prompt, including browser, device and runtime checks.
+For this task, that overrides project instructions to ask before testing
+or leave testing to the user.
 Follow the required hosts, commands and fixtures. This permission covers
 testing only. Production changes, data deletion and system approvals keep
 their own rules.

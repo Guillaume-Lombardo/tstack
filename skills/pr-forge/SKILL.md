@@ -1,6 +1,6 @@
 ---
 name: pr-forge
-description: Command reference for pull requests on GitHub (gh) and merge requests on GitLab (glab). Read before running any PR/MR, CI, comment, or merge command, and whenever another skill says "PR" in a GitLab repo.
+description: Command reference for pull requests on GitHub (gh), Forgejo (tea) and merge requests on GitLab (glab). Read before running any PR/MR, CI, comment, or merge command, and whenever another skill says "PR" in a GitLab repo.
 ---
 
 # PR forge
@@ -16,11 +16,18 @@ Run `git remote get-url origin` (or the remote the PR lives on).
 - `github.com` → GitHub, use `gh`.
 - `gitlab.com`, a GitLab host named in the user's instructions, or any host
   listed by `glab auth status` → GitLab, use `glab`.
-- Forgejo identified by the user or a configured Forgejo host → use `tea` in the matching repository. Check `tea pulls` and `tea issues` for current state.
+- Forgejo identified by the user or a configured Forgejo host → use `tea` in the matching repository.
 - Anything else → ask the user. Do not guess.
 
 A PR/MR URL settles it too: `/pull/<n>` is GitHub, `/-/merge_requests/<n>`
-is GitLab.
+is GitLab, and `/pulls/<n>` on a Forgejo host is a Forgejo PR.
+
+For Forgejo, include closed items with `tea issues --state all` and
+`tea pulls --state all --fields index,title,state,head,ci`. Verify known
+items directly with `tea api 'repos/{owner}/{repo}/pulls/<n>'` (check
+`merged` as well as `state`), append `/reviews` for reviews, or use
+`tea api 'repos/{owner}/{repo}/issues/<n>'` for a ticket. Never infer
+closure from absence on a list page.
 
 ## Commands
 
@@ -78,7 +85,8 @@ The MR's `detailed_merge_status` is the merge gate GitLab enforces. Only
 - `need_rebase`: rebase onto the target branch and force-push with lease.
 - `conflict`: rebase and resolve conflicts.
 - `not_approved`, `requested_changes`: a human must act. Ask the user.
-- `draft_status`: mark ready only if the user asked you to file a real MR.
+- `draft_status`: mark ready only if the user asked you to file a real MR
+  or you are lifting your own temporary draft under `full-stop`.
 - `checking`, `unchecked`: read again in a moment.
 
 Read the project's settings once: `glab api projects/:id` →
