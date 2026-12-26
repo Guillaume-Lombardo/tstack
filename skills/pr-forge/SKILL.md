@@ -16,6 +16,7 @@ Run `git remote get-url origin` (or the remote the PR lives on).
 - `github.com` → GitHub, use `gh`.
 - `gitlab.com`, a GitLab host named in the user's instructions, or any host
   listed by `glab auth status` → GitLab, use `glab`.
+- Forgejo identified by the user or a configured Forgejo host → use `tea` in the matching repository. Check `tea pulls` and `tea issues` for current state.
 - Anything else → ask the user. Do not guess.
 
 A PR/MR URL settles it too: `/pull/<n>` is GitHub, `/-/merge_requests/<n>`
@@ -55,6 +56,17 @@ Flags differ between glab versions (`glab --version`). Check
 
 Unresolved threads on GitLab are discussions where a note has
 `resolvable: true` and `resolved: false`.
+
+## Draft and closure commands
+
+Use only for authorized actions. Verify the repository, number and result.
+
+| Action | GitHub | GitLab | Forgejo |
+|---|---|---|---|
+| Draft | `gh pr ready <n> --undo` | `glab mr update <iid> --draft` | `tea pulls edit --draft <n>` |
+| Ready | `gh pr ready <n>` | `glab mr update <iid> --ready` | `tea pulls edit --ready <n>` |
+| Close PR/MR | `gh pr close <n>` | `glab mr close <iid>` | `tea pulls close <n>` |
+| Close issue | `gh issue close <n>` | `glab issue close <iid>` | `tea issues close <n>` |
 
 ## GitLab readiness
 

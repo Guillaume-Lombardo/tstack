@@ -37,6 +37,7 @@ seulement si l'utilisateur les demande.
 | « council » | `council` | revue par trois modèles de fournisseurs différents |
 | « council jusqu'à N » | `council` | toutes les notes doivent dépasser N (sur 10 par défaut). Arrêt si aucune note ne monte pendant deux tours consécutifs |
 | « réalise le lot suivant » | `next-lot` | prochain lot de la roadmap, en worktree |
+| « catch-up » ou « reprends le fil » | `catch-up` | diagnostic du fil en lecture seule. « ok » confirme uniquement les clôtures proposées et le classement annoncé |
 | « on en est où ? » | `status` | point d'avancement, lecture seule |
 | « nettoie tout » | `cleanup` | worktrees, branches, conteneurs, temporaires |
 | « babysit » | `babysit-pr` | suit une PR jusqu'au vert |

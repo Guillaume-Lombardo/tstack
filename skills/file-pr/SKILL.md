@@ -66,7 +66,8 @@ GOOD
 
 > ✅ My "new worktree" default was ignored when starting new threads on existing worktrees. Super unintuitive. Now your preferences always apply.
 
-The short format is that: problem, solution, one line on how you tested it.
+Give the problem, solution and one verification line in the short format.
+Include observed results even when the proof was a one-off reproduction.
 Nothing else unless a reviewer needs it.
 
 ## Attribution

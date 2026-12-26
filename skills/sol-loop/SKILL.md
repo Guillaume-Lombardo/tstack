@@ -102,6 +102,11 @@ budget before restarting with the ledger.
 Reviewers do no repository or container cleanup. Return the verdict, evidence,
 and any remaining resources, then stop. See `cleanup` for the parent's role.
 
+Include the proof in every brief. Ask reviewers to flag redundant tests and
+name the realistic regression existing checks miss before requesting a new
+permanent test. Accept direct proof for narrow fixes and UI polish unless
+the repo requires a test.
+
 Round 1 brief (T3 children get no history):
 
 ```
@@ -140,8 +145,8 @@ Check each finding and severity yourself. Another path, rare case, or
 small cost is a nit, whatever label it came with.
 
 - Agree: smallest fix. Prefer delete or narrow over new lock, cache,
-  helper, or option. Fix the case that happened. Add one focused test
-  that fails without the fix, if intent needs it.
+  helper, or option. Prove the fix. Keep a focused regression test only
+  when required or justified by the gap above.
 - Disagree: say why, with evidence (file:line, test, output).
 - Out of scope or nit: decline in one line. List as follow-up.
 
